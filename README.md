@@ -52,15 +52,7 @@ Key activities included:
 
 ## Key Performance Indicators (KPIs)
 
-The project includes five finalized DAX measures:
-
-| KPI | Purpose |
-|---|---|
-| Total Sales | Measures overall sales revenue. |
-| Total Profit | Measures net profit or loss. |
-| Profit Margin % | Evaluates profitability relative to sales. |
-| Orders | Counts distinct customer-level order keys. |
-| Customers | Counts distinct customer names. |
+Total Sales, Total Profit, Profit Margin %, Orders, Customers, AOV and Sales YoY %.
 
 ## Business Questions
 
@@ -72,63 +64,35 @@ The analysis is structured around five key business questions:
 4. How do sales, profit, and customer activity differ across customer segments?
 5. How do discounts, shipping costs, shipping modes, and order priorities relate to profitability and fulfillment patterns?
 
+## Dashboard
+
+![InsightIQ dashboard](Dashboard/Dashboard%20view.png)
+
+## Key Findings
+
+- Sales rose from $2.26M (2011) to $4.30M (2014).
+- Tables is the only loss-making sub-category.
+- Order lines discounted above 20% lose about $815K in total.
+
 ## Repository Structure
 
 ```text
-InsightIQ-Sales-Analytics/
-│
-├── data/
-│   └── Raw_Sales_Dataset.csv
-│
-├── documentation/
-│   ├── Data_Dictionary.xlsx
-│   ├── Project_Planning_Final.docx
-│   ├── Data_Cleaning_and_Transformation_Final.docx
-│   └── DAX_Measures_Final.docx
-│
-├── dashboard/
-│   └── InsightIQ.pbix
-│
-├── report/
-│   └── Final_Report.pdf
-│
-└── README.md
+Dashboard/          Power BI file, PDF export and screenshot
+Data/               Global_Superstore2.csv
+Documentation/      Planning, data dictionary, cleaning and DAX documents
+Notebooks/          Initial data check
+Reports/            Data check report and final report
+streamlit_app.py    Web version of the dashboard
+requirements.txt
 ```
 
-## Project Deliverables
+## Run the web app
 
-1. Raw Sales Dataset
-2. Data Dictionary
-3. Project Planning Document
-4. Data Cleaning & Transformation Documentation
-5. DAX Measures Documentation
-6. Final Project Report
-7. Interactive Power BI Dashboard
+```
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
-## Project Status
+Global Superstore is a sample retail dataset, used here for learning.
 
-**Currently in Development**
-
-Completed:
-- Dataset selection and initial inspection
-- Data cleaning and transformation
-- Data dictionary preparation
-- Date table and data modelling
-- DAX measures development
-- Project planning and documentation
-
-Remaining:
-- Interactive Power BI dashboard development
-- Final project report
-- Dashboard deployment and project presentation
-
-## Internship Information
-
-**Organization:** ReadyNest Corp.  
-**Program:** Winter Internship 2026–27  
-**Domain:** Data Analytics  
-**Project:** InsightIQ – Sales Analytics
-
----
-
-*This project is developed for educational and internship purposes as part of practical learning in business intelligence and data analytics.*
+**Disha Sharma** | ReadyNest Corp Winter Internship 2026-27, Data Analytics
