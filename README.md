@@ -33,6 +33,7 @@ The project focuses on data quality assessment, data cleaning, transformation, d
 | Order Date Range | 2011–2014 |
 | File Format | CSV |
 | Encoding | Windows-1252 |
+| Source | [Kaggle: Global Super Store Dataset](https://www.kaggle.com/datasets/apoorvaappz/global-super-store-dataset) |
 
 The dataset contains global retail sales transactions covering customer segments, product categories, geographical markets, order dates, shipping information, sales, discounts, and profit.
 
