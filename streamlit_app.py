@@ -142,6 +142,43 @@ def overview(df):
     st.subheader("Data preview")
     st.dataframe(df.head(100).astype(str))
 
+def clean(df, dedupe, fill):
+    log = []
+    df = df.copy()
+    df.columns = [str(c).strip() for c in df.columns]
+    for c in df.select_dtypes(include=["object", "string"]).columns:
+        df[c] = df[c].map(lambda v: (v.strip() or None) if isinstance(v, str) else v)
+    rows, columns = df.shape
+    df = df.dropna(how="all").dropna(axis=1, how="all")
+    if rows - len(df):
+        log.append(f"Removed {rows - len(df):,} empty rows.")
+    if columns - df.shape[1]:
+        log.append(f"Removed {columns - df.shape[1]} empty columns.")
+    if dedupe:
+        before = len(df)
+        df = df.drop_duplicates()
+        if before - len(df):
+            log.append(f"Removed {before - len(df):,} duplicate rows.")
+    for c in df.select_dtypes(include=["object", "string"]).columns:
+        s = df[c].dropna()
+        if s.empty or s.astype(str).str.match(r"0\d").any():
+            continue
+        if to_number(s).notna().all():
+            df[c] = to_number(df[c])
+            log.append(f"Converted '{c}' from text to number.")
+    if fill:
+        for c in df.columns:
+            n = int(df[c].isna().sum())
+            if not n:
+                continue
+            if pd.api.types.is_numeric_dtype(df[c]):
+                df[c] = df[c].fillna(df[c].median())
+                log.append(f"Filled {n:,} missing values in '{c}' with the median.")
+            else:
+                df[c] = df[c].fillna("Unknown")
+                log.append(f"Filled {n:,} missing values in '{c}' with 'Unknown'.")
+    return df.reset_index(drop=True), log
+
 def guess(columns, words):
     for word in words:
         for c in columns:
@@ -169,6 +206,20 @@ if raw.empty:
     st.warning("The file has no rows.")
     st.stop()
 st.caption(f"Showing: {name} ({len(raw):,} rows, {raw.shape[1]} columns)")
+
+st.sidebar.subheader("Data cleaning")
+dedupe = st.sidebar.checkbox("Remove duplicate rows", value=True)
+fill = st.sidebar.checkbox("Fill missing values", value=False)
+try:
+    raw, log = clean(raw, dedupe, fill)
+except TypeError:
+    log = ["Cleaning was skipped: this data has nested values."]
+if raw.empty:
+    st.warning("No data is left after cleaning.")
+    st.stop()
+with st.expander(f"Cleaning report ({len(log)} changes)"):
+    st.markdown("\n".join(f"- {line}" for line in log) or "No cleaning was needed.")
+    st.download_button("Download cleaned data", raw.to_csv(index=False), "cleaned_data.csv", "text/csv")
 
 sales_like = any(w in str(c).lower() for c in raw.columns for w in ["sales", "revenue"])
 if not sales_like:
